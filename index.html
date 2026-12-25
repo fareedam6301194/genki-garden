@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#735add">
+  <meta name="description" content="เว็บแอปทบทวนคำศัพท์ภาษาญี่ปุ่นระดับ GENKI I บทที่ 6–10">
+  <title>Genki Garden · บัตรคำญี่ปุ่น L6–L10</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data/genki1-l6-l10.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Genki Garden หน้าแรก"><span class="brand-icon">🌸</span><span><strong>Genki Garden</strong><small>日本語 · GENKI I · Lesson 6–10</small></span></a>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="สลับโหมดมืด">🌙 <span class="theme-label">Dark</span></button>
+    </header>
+    <main>
+      <section class="intro">
+        <div><span class="eyebrow">YOUR JAPANESE STUDY SPACE</span><h1>ทบทวนญี่ปุ่น<br><span>วันละนิดก็เก่งขึ้นได้</span> ✨</h1><p>บัตรคำพลิกได้ • คำอ่าน • ตัวอย่างประโยค • Quiz สั้น ๆ</p></div>
+        <div class="hero-deco" aria-hidden="true">📚<span>🍡</span></div>
+      </section>
+      <section class="toolbar panel" aria-label="เลือกคำศัพท์">
+        <div class="section-head"><h2>เลือกบทเรียน</h2><span id="selectedCount" class="soft-label"></span></div>
+        <div id="lessonFilters" class="lesson-filters" aria-label="เลือกได้หลายบท"></div>
+        <div class="control-row">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">ค้นหาคำศัพท์</span><input id="search" type="search" placeholder="ค้นหา: คันจิ, คานะ, romaji, ไทย, English…" autocomplete="off"></label>
+          <label class="select-wrap"><span class="sr-only">เลือกประเภทคำ</span><select id="posFilter"><option value="all">ทุกประเภทคำ</option><option value="noun">Noun</option><option value="u-verb">U-Verb</option><option value="ru-verb">Ru-Verb</option><option value="irregular">Irregular</option><option value="i-adj">い-Adjective</option><option value="na-adj">な-Adjective</option><option value="expression">Expression</option></select></label>
+        </div>
+        <div class="mode-bar">
+          <div class="tabs" role="group" aria-label="โหมดการเรียน"><button id="cardsMode" class="tab active" type="button">🗂️ Flashcards</button><button id="quizMode" class="tab" type="button">🧠 Quick Quiz</button></div>
+          <div class="row-actions"><button id="furiganaBtn" class="outline-btn" type="button" aria-pressed="true">あ คำอ่าน: เปิด</button><button id="shuffleBtn" class="outline-btn" type="button">🔀 Shuffle</button></div>
+        </div>
+      </section>
+      <section class="study-grid">
+        <div class="study-area">
+          <div id="flashcardsView" class="panel flash-panel">
+            <div class="card-topline"><span id="cardPosition">การ์ด 1 / 1</span><span id="cardLesson" class="pill">Lesson 6</span></div>
+            <button id="flashcard" class="flashcard" type="button" aria-label="พลิกบัตรคำ" aria-live="polite">
+              <span class="face front" id="cardFront"><span class="card-kicker">JAPANESE · TAP TO FLIP</span><span id="cardJapanese" class="japanese"></span><span id="cardHint" class="hint">แตะการ์ดเพื่อดูความหมาย ↻</span></span>
+              <span class="face back" id="cardBack" hidden><span id="cardRomaji" class="romaji"></span><span id="cardThai" class="thai"></span><span id="cardEnglish" class="english"></span><span id="cardExample" class="example"></span><span id="cardExampleThai" class="example-th"></span><span id="cardPos" class="pos-tag"></span></span>
+            </button>
+            <div class="playback"><button id="speakBtn" class="outline-btn" type="button">🔊 ฟังเสียงญี่ปุ่น</button><span id="speechStatus" class="muted" role="status"></span></div>
+            <div class="card-actions"><button id="reviewBtn" class="review-btn" type="button">↺ ทบทวนอีกที <kbd>1</kbd></button><button id="knownBtn" class="known-btn" type="button">✓ จำได้ <kbd>2</kbd></button></div>
+            <div class="nav-actions"><button id="prevBtn" type="button" class="outline-btn">← ก่อนหน้า</button><button id="nextBtn" type="button" class="outline-btn">ถัดไป →</button></div>
+            <p class="keyboard-help">คีย์บอร์ด: ← → เปลี่ยนการ์ด · Space พลิก · 1 ทบทวน · 2 จำได้ · F คำอ่าน · Q Quiz</p>
+          </div>
+          <div id="quizView" class="panel quiz-panel" hidden>
+            <div class="section-head"><h2>🧠 Quick Quiz</h2><span id="quizCounter" class="pill">0 / 10</span></div>
+            <p class="muted">เลือกคำแปลภาษาไทยที่ถูกต้อง (สุ่มจากคำศัพท์ที่กรองไว้)</p>
+            <div id="quizBody"></div><div id="quizFeedback" role="status" aria-live="polite"></div>
+            <div class="quiz-actions"><button id="quizNextBtn" class="known-btn" type="button" hidden>คำถามถัดไป →</button><button id="quizRestartBtn" class="outline-btn" type="button">เริ่ม Quiz ใหม่</button></div>
+          </div>
+        </div>
+        <aside class="stats panel"><div class="section-head"><h2>📊 ความคืบหน้า</h2></div><p class="muted">คะแนนบันทึกเฉพาะในเบราว์เซอร์นี้</p><div id="overallStats" class="overall-stats"></div><div id="lessonStats" class="lesson-stats"></div><button id="resetBtn" type="button" class="text-btn">รีเซ็ตความคืบหน้า</button></aside>
+      </section>
+      <footer><span>Made for Japanese practice · 🌸</span><span>ข้อมูลฝึกทบทวนเรียบเรียงใหม่ ไม่ใช่รายการคำศัพท์ทางการทั้งหมดของ GENKI I</span></footer>
+    </main>
+  </div>
+</body>
+</html>
